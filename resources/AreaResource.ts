@@ -61,6 +61,12 @@ Area grade contexts will be inherited by its nearest child climbs.
   // organizations?: Organization[];
 }
 
+export class AreaWithChildren extends GQLEntity {
+  uuid: ID = '';
+  areaName: string = '';
+  children?: Country[];
+}
+
 export class Country extends GQLEntity {
   static key = 'Country';
   /** We use UUID for identification of areas. The id field is used in internal database relations. */
@@ -72,11 +78,11 @@ export class Country extends GQLEntity {
 //   */
 //   children?: Area[];
 
-//   /** UUIDs of this areas parents, traversing up the heirarchy to the root area. */
-//   ancestors: string[] = [];
+  /** UUIDs of this areas parents, traversing up the heirarchy to the root area. */
+  ancestors: string[] = [];
 
-//   /** areaNames of this areas parents, traversing up the heirarchy to the root area. */
-//   pathTokens: string[] = [];
+  /** areaNames of this areas parents, traversing up the heirarchy to the root area. */
+  pathTokens: string[] = [];
 
 //   /** statistics about this area */
 //   // aggregate?: AggregateType;
@@ -110,11 +116,35 @@ export class Country extends GQLEntity {
 export const AreaResource = {
   getCountries: gql.query(
 `query GetCountries {
-  countries {
+ countries {
     id
     areaName
     uuid
     totalClimbs
   }
 }`, { countries: new schema.Collection([Country])}),
+  getArea: gql.query(
+      ((v: {uuid: string}) => `
+query GetArea($uuid: ID!) {
+  area(uuid: $uuid) {
+    areaName
+    totalClimbs
+    uuid
+    id
+  }
+}`), { area: Country }),
+  getSubAreas: gql.query(((v: {uuid: string}) => `
+query GetSubAreas($uuid: ID!) {
+  area(uuid: $uuid) {
+  children {
+    uuid
+    areaName
+    totalClimbs
+    ancestors
+    pathTokens
+  }
+  uuid
+  id
+  }
+}`), { area: AreaWithChildren }),
 }
