@@ -1,17 +1,16 @@
-import { Image, Text, StyleSheet, View } from 'react-native';
-import {useState} from 'react';
 import ParallaxScrollView from "@/components/ParallaxScrollView";
-import { useSuspense } from '@data-client/react';
 import { AreaResource, Country } from '@/resources/AreaResource';
-import { TextOnlyCrumbs } from '@/components/ui/BreadCrumbs';
+import { useSuspense } from '@data-client/react';
+import { Link } from 'expo-router';
+import { Image, StyleSheet, Text, View } from 'react-native';
 
 type Area = Country;
 
-function InnerList({ content, select } : { content: Area[], select: (_:Area) => void }) {
+function InnerList({ content } : { content: Area[] }) {
   return (<>
             {content.map((country: Area) => (
               <View key={country.uuid}>
-                <Text onPress={() => select(country)}>{country.areaName}</Text>
+                <Link href={`/areas/${country.uuid}`}>{country.areaName}</Link>
                 <Text>{country.totalClimbs}</Text>
               </View>
             ))}
@@ -20,10 +19,7 @@ function InnerList({ content, select } : { content: Area[], select: (_:Area) => 
 
 // see also existing CountryList component, this seems to be an autocomplete
 export default function CountriesList() {
-  // const { countries } = useSuspense(AreaResource.getCountries, {});
-  const [area, setArea] = useState<Area | null>(null);
-  const content = area ? useSuspense(AreaResource.getSubAreas, { uuid: area.uuid }) : useSuspense(AreaResource.getCountries, {});
-  let history: string[] = area?.pathTokens || [];
+  const { countries } = useSuspense(AreaResource.getCountries, {});
 
   return (
     <ParallaxScrollView
@@ -34,25 +30,14 @@ export default function CountriesList() {
           style={styles.reactLogo}
         />
       }>
-      <TextOnlyCrumbs pathTokens={history} highlightIndices={[0]}/>
       <InnerList
-        select={setArea}
-        content={(("area" in content ? content.area.children : null) || ("countries" in content ? content.countries : []) as Array<Area>)
+        content={(countries || [])
       .filter((country: Area) => (country.totalClimbs || 0) > 0)}/>
     </ParallaxScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
-  },
   reactLogo: {
     height: 178,
     width: 290,

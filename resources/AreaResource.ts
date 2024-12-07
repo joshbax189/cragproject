@@ -64,6 +64,7 @@ Area grade contexts will be inherited by its nearest child climbs.
 export class AreaWithChildren extends GQLEntity {
   uuid: ID = '';
   areaName: string = '';
+  pathTokens: string[] = [];
   children?: Country[];
 }
 
@@ -136,6 +137,7 @@ query GetArea($uuid: ID!) {
   getSubAreas: gql.query(((v: {uuid: string}) => `
 query GetSubAreas($uuid: ID!) {
   area(uuid: $uuid) {
+  pathTokens
   children {
     uuid
     areaName
