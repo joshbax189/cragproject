@@ -18,7 +18,7 @@ export default function CragOverview() {
 
       <ScrollView className="divide-y divide-gray-100">
         {area.climbs.map(climb => (
-          <Link href="./#">
+          <Link href={`/climbs/${climb.uuid}`}>
           <View key={climb.uuid} className="flex flex-row justify-between gap-x-6 py-2 border-solid border-t-2">
             <View className="flex flex-col min-w-0 gap-x-4">
               <Text className="text-sm/6 font-semibold text-gray-900">{climb.name}</Text>
