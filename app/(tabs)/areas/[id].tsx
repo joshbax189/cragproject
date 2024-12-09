@@ -6,10 +6,10 @@ import { Text, View, ScrollView } from 'react-native';
 
 type Area = Country;
 
-function InnerList({ content } : { content: Area[] }) {
+function InnerList({ content } : { content: Array<Country & {metadata: {leaf: boolean}}> }) {
   return (<ScrollView className="divide-y divide-gray-100">
-            {content.map((country: Area) => (
-              <Link href={`/areas/${country.uuid}`}>
+            {content.map((country) => (
+              <Link href={country.metadata.leaf ? `/crags/${country.uuid}` : `/areas/${country.uuid}`}>
                 <View key={country.uuid} className="flex flex-row gap-x-6">
                   <Text className="grow">{country.areaName}</Text>
                   <Text className="">{country.totalClimbs}</Text>

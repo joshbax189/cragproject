@@ -1,5 +1,6 @@
 import { GQLEndpoint, GQLEntity, schema } from '@data-client/graphql';
 import { Climb } from './ClimbResource';
+import { ClimbDisciplineRecord } from '@/js/types';
 
 const gql = new GQLEndpoint('https://stg-api.openbeta.io');
 
@@ -61,11 +62,23 @@ Area grade contexts will be inherited by its nearest child climbs.
   // organizations?: Organization[];
 }
 
+export class AreaWithContent extends GQLEntity {
+  uuid: ID = '';
+  areaName: string = '';
+  /** The total number of climbs in this area */
+  totalClimbs: number = 0;
+    /** areaNames of this areas parents, traversing up the heirarchy to the root area. */
+  pathTokens: string[] = [];
+  metadata?: { leaf: boolean, areaId: string };
+  content: { description?: string } = {};
+  climbs: Array<{ uuid: string, name: string, type: ClimbDisciplineRecord, yds?: string, safety: string }> = [];
+}
+
 export class AreaWithChildren extends GQLEntity {
   uuid: ID = '';
   areaName: string = '';
   pathTokens: string[] = [];
-  children?: Country[];
+  children?: Array<Country & { metadata: { leaf: boolean }}>;
 }
 
 export class Country extends GQLEntity {
@@ -132,8 +145,11 @@ query GetArea($uuid: ID!) {
     totalClimbs
     uuid
     id
+    metadata { leaf areaId }
+    content { description }
+    climbs { name uuid type { aid alpine bouldering deepwatersolo ice mixed snow sport tr trad } yds safety}
   }
-}`), { area: Country }),
+}`), { area: AreaWithContent }),
   getSubAreas: gql.query(((v: {uuid: string}) => `
 query GetSubAreas($uuid: ID!) {
   area(uuid: $uuid) {
@@ -144,6 +160,7 @@ query GetSubAreas($uuid: ID!) {
     totalClimbs
     ancestors
     pathTokens
+    metadata { leaf }
   }
   uuid
   id
