@@ -1,5 +1,6 @@
 import React from 'react'
 import { ClimbDiscipline } from '../../js/types'
+import { Text } from 'react-native';
 
 interface ChipProps {
   type: ClimbDiscipline
@@ -28,14 +29,10 @@ this is what we should wrap {type} in:
 
 export default function Chip ({ type, size }: ChipProps): JSX.Element {
   return (
-    <span
-      title={`Discipline: ${type} - Click for disambiguation`}
-      aria-label='climb-discipline'
+    <Text
       className={'cursor-pointer uppercase rounded border-2 border-gray-900 text-gray-900 px-3 py-0.5'}
     >
-      <a href='https://www.nicas.co.uk/about/types-of-climbing' target='blank'>
-        {type}
-      </a>
-    </span>
+      {type}
+    </Text>
   )
 }

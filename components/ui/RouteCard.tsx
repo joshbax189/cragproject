@@ -20,11 +20,11 @@ function RouteCard ({ routeName, type, safety, yds, fa = '', pathTokens }: Route
     <Card>
       <View className='flex flex-col'>
         <View>{pathTokens !== undefined && <MiniCrumbs pathTokens={pathTokens} />}</View>
-        <h3
+        <Text
           className='font-bold font-sans my-2 text-base lg:text-lg truncate'
         >
           {routeName}
-        </h3>
+        </Text>
       </View>
       {fa !== null && (<Text className='text-xs font-light text-slate-500'>{fa}</Text>)}
       <View className='mt-4 flex justify-between items-center'>

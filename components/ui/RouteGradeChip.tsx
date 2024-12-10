@@ -13,10 +13,8 @@ export default function RouteGradeChip ({ gradeStr, safety, size = Size.md }: Ro
     <Text
       className={"rounded border-2 border-base-content " + size}
     >
-      <a href='https://www.sportrock.com/post/understanding-climbing-grades' target='blank'>
-        {friendly}
-        {safety != null && safety !== SafetyType.UNSPECIFIED && ` ${safety}`}
-      </a>
+      {friendly}
+      {safety != null && safety !== SafetyType.UNSPECIFIED && ` ${safety}`}
     </Text>
   )
 }
