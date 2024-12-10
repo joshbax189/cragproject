@@ -10,11 +10,26 @@
     "web": "expo start --web",
     "test": "jest --watchAll",
     "lint": "expo lint",
+    "relay": "relay-compiler",
     "update-test-schema": "get-graphql-schema https://stg-api.openbeta.io > ./data/schema.graphql",
     "update-prod-schema": "get-graphql-schema https://api.openbeta.io > ./data/schema.graphql"
   },
   "jest": {
     "preset": "jest-expo"
+  },
+  "relay": {
+    "src": "./",
+    "language": "typescript",
+    "schema": "./data/schema.graphql",
+    "excludes": [
+      "**/node_modules/**",
+      "**/__mocks__/**",
+      "**/__generated__/**",
+      "*.config.js",
+      "*.d.ts",
+      "./scripts",
+      "./styles"
+    ]
   },
   "dependencies": {
     "@algolia/autocomplete-core": "^1.17.7",
@@ -51,18 +66,25 @@
     "react-native-screens": "~4.1.0",
     "react-native-web": "~0.19.13",
     "react-native-webview": "13.12.2",
+    "react-relay": "^18.2.0",
+    "relay-runtime": "^18.2.0",
     "tailwindcss": "^3.4.15"
   },
   "devDependencies": {
     "@babel/core": "^7.25.2",
     "@types/jest": "^29.5.12",
     "@types/react": "~18.3.12",
+    "@types/react-relay": "^18.2.0",
     "@types/react-test-renderer": "^18.3.0",
+    "@types/relay-runtime": "^18.2.1",
+    "babel-plugin-relay": "^18.2.0",
     "get-graphql-schema": "^2.1.2",
+    "graphql": "^16.9.0",
     "jest": "^29.2.1",
     "jest-expo": "~52.0.2",
     "prettier": "^3.4.2",
     "react-test-renderer": "18.3.1",
+    "relay-compiler": "^18.2.0",
     "typescript": "^5.3.3"
   },
   "private": true

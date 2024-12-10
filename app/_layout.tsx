@@ -10,6 +10,7 @@ import { DataProvider } from '@data-client/react';
 import "../styles/global.css";
 
 import { useColorScheme } from '@/hooks/useColorScheme';
+import RelayEnvironment from '@/relay/RelayEnvironment';
 
 // Prevent the splash screen from auto-hiding before asset loading is complete.
 SplashScreen.preventAutoHideAsync();
@@ -31,6 +32,7 @@ export default function RootLayout() {
   }
 
   return (
+    <RelayEnvironment>
     <DataProvider>
       <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
         <Stack>
@@ -40,5 +42,6 @@ export default function RootLayout() {
         <StatusBar style="auto" />
       </ThemeProvider>
     </DataProvider>
+    </RelayEnvironment>
   );
 }
