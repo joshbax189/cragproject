@@ -1,7 +1,7 @@
-import { View, Text, ScrollView } from 'react-native';
+import { View, Text, FlatList } from 'react-native';
 import { LabelMap } from '@/components/TypeLabels';
 import RouteGradeChip from '@/components/ui/RouteGradeChip';
-import { Link, useLocalSearchParams } from 'expo-router';
+import { Link, Stack, useLocalSearchParams } from 'expo-router';
 import { graphql } from 'relay-runtime';
 import { useLazyLoadQuery } from 'react-relay';
 import { IdCragQuery as IdCragQueryType } from './__generated__/IdCragQuery.graphql';
@@ -29,33 +29,37 @@ export default function CragOverview() {
   let ancestors: string[] = (area?.ancestors || []).filter(x => !!x) as any;
 
   return (
-    <View className="p-4">
-      <View>
-        <LinkCrumbs pathTokens={history} ancestors={ancestors} url={(id) => `/areas/${id}`}/>
-        <Text className='font-medium'>{area?.areaName}</Text>
-        <Text>{area?.content?.description}</Text>
-      </View>
+    <View className="pt-4 flex flex-col gap-y-2">
+      <Stack.Screen
+        options={{
+          title: area?.areaName || id,
+        }}
+      />
 
-      <ScrollView className="divide-y divide-gray-100">
-        {area?.climbs?.filter(x => !!x)
-          .map(climb => (
-          <Link href={`/climbs/${climb.uuid}`}>
-          <View key={climb.uuid} className="flex flex-row justify-between gap-x-6 py-2 border-solid border-t-2">
-            <View className="flex flex-col min-w-0 gap-x-4">
-              <Text className="text-sm/6 font-semibold text-gray-900">{climb.name}</Text>
-              <View className="flex flex-row content-baseline">
-                <LabelMap types={climb.type} />
-                <Text className="mt-1 truncate text-xs/5 text-gray-500">1 pitch, 50m</Text>
+      <LinkCrumbs pathTokens={history} ancestors={ancestors} url={(id) => `/areas/${id}`}/>
+
+      <Text className="p-4">{area?.content?.description}</Text>
+
+      <FlatList
+        className="bg-white divide-y divide-gray-100"
+        data={area?.climbs?.filter(x => !!x)}
+        renderItem={({item}) =>
+          <Link href={`/climbs/${item.uuid}`}>
+            <View key={item.uuid} className="flex flex-row justify-between py-2">
+              <View className="m-3">
+                <RouteGradeChip gradeStr={item.yds || undefined} safety={item.safety || undefined} size={RouteGradeChip.Size.md}/>
+              </View>
+
+              <View className="grow min-w-0">
+                <Text className="text-sm/6 font-semibold text-gray-900">{item.name}</Text>
+                <View className="flex flex-row content-baseline">
+                  <LabelMap types={item.type} />
+                  <Text className="mt-1 truncate text-xs/5 text-gray-500">1 pitch, 50m</Text>
+                </View>
               </View>
             </View>
-
-            <View className="shrink-0">
-              <RouteGradeChip gradeStr={climb.yds} safety={climb.safety} size={RouteGradeChip.Size.md}/>
-            </View>
-
-          </View>
-          </Link>))}
-      </ScrollView>
+          </Link>}
+      />
     </View>
   );
 }

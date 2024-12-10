@@ -1,25 +1,26 @@
 import { LinkCrumbs } from '@/components/ui/BreadCrumbs';
 import { Link, useLocalSearchParams } from 'expo-router';
-import { ScrollView, Text, View } from 'react-native';
+import { FlatList, Text, View } from 'react-native';
 import { useLazyLoadQuery } from 'react-relay';
 import { graphql } from 'relay-runtime';
 import { IdAreaQuery as IdAreaQueryType } from './__generated__/IdAreaQuery.graphql';
 
 // TODO fix type here
 function InnerList({ content } : { content: Array<any> }) {
-  return (<ScrollView className="bg-white divide-y-4 divide-red-100">
-            {content.map((country) => (
-              <Link href={country.metadata.leaf ? `/crags/${country.uuid}` : `/areas/${country.uuid}`}>
-                <View key={country.uuid} className="h-12 flex flex-row gap-x-2">
-                  <Text className="bg-emerald-300 rounded-full h-10 w-10 text-center p-2 m-1">{country.totalClimbs}</Text>
+  return (<FlatList
+            className="bg-white divide-y-4 divide-red-100"
+            data={content}
+            renderItem={({item}) =>
+              <Link href={item.metadata.leaf ? `/crags/${item.uuid}` : `/areas/${item.uuid}`}>
+                <View key={item.uuid} className="h-12 flex flex-row gap-x-2">
+                  <Text className="bg-emerald-300 rounded-full h-10 w-10 text-center p-2 m-1">{item.totalClimbs}</Text>
                   <View className="grow">
-                    <Text className="font-semibold">{country.areaName}</Text>
-                    <Text className="font-light">{country.metadata.leaf ? 'Crag' : 'Area'}</Text>
+                    <Text className="font-semibold">{item.areaName}</Text>
+                    <Text className="font-light">{item.metadata.leaf ? 'Crag' : 'Area'}</Text>
                   </View>
                 </View>
-              </Link>
-            ))}
-          </ScrollView>);
+              </Link>}>
+          </FlatList>);
 }
 
 const IdAreaQuery = graphql`
