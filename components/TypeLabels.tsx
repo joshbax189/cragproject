@@ -1,4 +1,4 @@
-import { ClimbDisciplineRecord } from '@/js/types'
+import { ClimbDiscipline, ClimbDisciplineRecord } from '@/js/types'
 import React from 'react'
 import { Text, View } from 'react-native'
 
@@ -15,10 +15,10 @@ const _IconMap = {
   aid: <Chip style={{ backgroundColor: '#fde2e4' }}>Aid</Chip>
 }
 
-export const LabelMap = ({ types }: { types: ClimbDisciplineRecord }) => {
+export const LabelMap = ({ types }: { types: Record<ClimbDiscipline, boolean | null | undefined> }) => {
   return (
     <View className="flex flex-row">
-      {(Object.keys(types) as Array<keyof ClimbDisciplineRecord>).reduce((accumulator, key, idx) => {
+      {(Object.keys(types) as Array<ClimbDiscipline>).reduce((accumulator, key, idx) => {
         if (key in _IconMap && types[key]) {
           const icon = (_IconMap as any)[key] as React.JSX.Element;
           accumulator.push(<Text key={idx}>{icon}</Text>)
