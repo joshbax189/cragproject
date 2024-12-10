@@ -3,6 +3,7 @@ import { View, Text } from 'react-native';
 import { sanitizeName } from '../../js/utils'
 /* import { GlobeAltIcon } from '@heroicons/react/24/outline' */
 import { TypesenseAreaType } from '../../js/types'
+import { Link, LinkProps } from 'expo-router';
 
 /**
  * Turn each element of `pathTokens` to a gatsby-link.
@@ -97,6 +98,20 @@ export const TextOnlyCrumbs = ({ pathTokens, highlightIndices }: TextOnlyCrumbsP
       {pathTokens.map((path, index) => (
         <React.Fragment key={`${path}${index}`}>
           <Item highlight={shouldHighlight(index)} path={path} current={index} length={pathTokens.length} />
+        </React.Fragment>
+      ))}
+    </View>
+  )
+}
+
+export const LinkCrumbs = ({ pathTokens, ancestors, url }: {pathTokens: string[], ancestors: string[], url: (id: string) => LinkProps["href"]}): JSX.Element => {
+  return (
+    <View className='text-sm flex flex-row flex-wrap'>
+      {pathTokens.map((path, index) => (
+        <React.Fragment key={`${path}${index}`}>
+          <Link href={url(ancestors[index])}>
+            <Item path={path} current={index} length={pathTokens.length} highlight={false} />
+          </Link>
         </React.Fragment>
       ))}
     </View>

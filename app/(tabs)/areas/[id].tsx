@@ -1,8 +1,8 @@
-import { TextOnlyCrumbs } from '@/components/ui/BreadCrumbs';
+import { LinkCrumbs } from '@/components/ui/BreadCrumbs';
 import { Link, useLocalSearchParams } from 'expo-router';
-import { graphql } from 'relay-runtime';
-import { Text, View, ScrollView } from 'react-native';
+import { ScrollView, Text, View } from 'react-native';
 import { useLazyLoadQuery } from 'react-relay';
+import { graphql } from 'relay-runtime';
 import { IdAreaQuery as IdAreaQueryType } from './__generated__/IdAreaQuery.graphql';
 
 // TODO fix type here
@@ -23,11 +23,11 @@ const IdAreaQuery = graphql`
 query IdAreaQuery($uuid: ID!) {
   area(uuid: $uuid) {
   pathTokens
+  ancestors
   children {
     uuid
     areaName
     totalClimbs
-    ancestors
     pathTokens
     metadata { leaf }
   }
@@ -40,10 +40,12 @@ export default function AreasList() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { area } = useLazyLoadQuery<IdAreaQueryType>(IdAreaQuery, { uuid: id });
   let history: string[] = (area?.pathTokens || []).filter(x => !!x) as any;
+  let ancestors: string[] = (area?.ancestors || []).filter(x => !!x) as any;
 
+  // TODO breadcrumbs flicker when loading new area
   return (
     <View className="p-4">
-      <TextOnlyCrumbs pathTokens={history} highlightIndices={[0]}/>
+      <LinkCrumbs pathTokens={history} ancestors={ancestors} url={(id) => `/areas/${id}`}/>
       <InnerList
         content={(area?.children || ([] as Array<any>))
           .filter((country) => (country?.totalClimbs || 0) > 0)}/>

@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<0b53d489f98592a7fc8cac1e973adf2f>>
+ * @generated SignedSource<<2865ee279a7ae3c11f90221bbf431a95>>
  * @lightSyntaxTransform
  * @nogrep
  */
@@ -14,8 +14,8 @@ export type IdAreaQuery$variables = {
 };
 export type IdAreaQuery$data = {
   readonly area: {
+    readonly ancestors: ReadonlyArray<string | null | undefined>;
     readonly children: ReadonlyArray<{
-      readonly ancestors: ReadonlyArray<string | null | undefined>;
       readonly areaName: string;
       readonly metadata: {
         readonly leaf: boolean;
@@ -60,28 +60,28 @@ v3 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
-  "name": "uuid",
+  "name": "ancestors",
   "storageKey": null
 },
 v4 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
-  "name": "areaName",
+  "name": "uuid",
   "storageKey": null
 },
 v5 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
-  "name": "totalClimbs",
+  "name": "areaName",
   "storageKey": null
 },
 v6 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
-  "name": "ancestors",
+  "name": "totalClimbs",
   "storageKey": null
 },
 v7 = {
@@ -125,6 +125,7 @@ return {
         "plural": false,
         "selections": [
           (v2/*: any*/),
+          (v3/*: any*/),
           {
             "alias": null,
             "args": null,
@@ -133,7 +134,6 @@ return {
             "name": "children",
             "plural": true,
             "selections": [
-              (v3/*: any*/),
               (v4/*: any*/),
               (v5/*: any*/),
               (v6/*: any*/),
@@ -142,7 +142,7 @@ return {
             ],
             "storageKey": null
           },
-          (v3/*: any*/),
+          (v4/*: any*/),
           (v8/*: any*/)
         ],
         "storageKey": null
@@ -166,6 +166,7 @@ return {
         "plural": false,
         "selections": [
           (v2/*: any*/),
+          (v3/*: any*/),
           {
             "alias": null,
             "args": null,
@@ -174,7 +175,6 @@ return {
             "name": "children",
             "plural": true,
             "selections": [
-              (v3/*: any*/),
               (v4/*: any*/),
               (v5/*: any*/),
               (v6/*: any*/),
@@ -184,7 +184,7 @@ return {
             ],
             "storageKey": null
           },
-          (v3/*: any*/),
+          (v4/*: any*/),
           (v8/*: any*/)
         ],
         "storageKey": null
@@ -192,16 +192,16 @@ return {
     ]
   },
   "params": {
-    "cacheID": "ff792af8adebec4c66f2decdc7222d25",
+    "cacheID": "9425f61ea1ed99102be0875d0b648afd",
     "id": null,
     "metadata": {},
     "name": "IdAreaQuery",
     "operationKind": "query",
-    "text": "query IdAreaQuery(\n  $uuid: ID!\n) {\n  area(uuid: $uuid) {\n    pathTokens\n    children {\n      uuid\n      areaName\n      totalClimbs\n      ancestors\n      pathTokens\n      metadata {\n        leaf\n      }\n      id\n    }\n    uuid\n    id\n  }\n}\n"
+    "text": "query IdAreaQuery(\n  $uuid: ID!\n) {\n  area(uuid: $uuid) {\n    pathTokens\n    ancestors\n    children {\n      uuid\n      areaName\n      totalClimbs\n      pathTokens\n      metadata {\n        leaf\n      }\n      id\n    }\n    uuid\n    id\n  }\n}\n"
   }
 };
 })();
 
-(node as any).hash = "7b461b5861f0c96d571f396cb0c50a68";
+(node as any).hash = "c8f31bc3ecf468ab75ee56d3310aba80";
 
 export default node;
