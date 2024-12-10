@@ -33,9 +33,6 @@
   },
   "dependencies": {
     "@algolia/autocomplete-core": "^1.17.7",
-    "@data-client/graphql": "^0.14.17",
-    "@data-client/react": "^0.14.17",
-    "@data-client/test": "^0.14.17",
     "@expo/vector-icons": "^14.0.2",
     "@openbeta/sandbag": "^0.0.51",
     "@react-navigation/bottom-tabs": "^7.0.0",
