@@ -7,12 +7,15 @@ import { IdAreaQuery as IdAreaQueryType } from './__generated__/IdAreaQuery.grap
 
 // TODO fix type here
 function InnerList({ content } : { content: Array<any> }) {
-  return (<ScrollView className="divide-y divide-gray-100">
+  return (<ScrollView className="bg-white divide-y-4 divide-red-100">
             {content.map((country) => (
               <Link href={country.metadata.leaf ? `/crags/${country.uuid}` : `/areas/${country.uuid}`}>
-                <View key={country.uuid} className="flex flex-row gap-x-6">
-                  <Text className="grow">{country.areaName}</Text>
-                  <Text className="">{country.totalClimbs}</Text>
+                <View key={country.uuid} className="h-12 flex flex-row gap-x-2">
+                  <Text className="bg-emerald-300 rounded-full h-10 w-10 text-center p-2 m-1">{country.totalClimbs}</Text>
+                  <View className="grow">
+                    <Text className="font-semibold">{country.areaName}</Text>
+                    <Text className="font-light">{country.metadata.leaf ? 'Crag' : 'Area'}</Text>
+                  </View>
                 </View>
               </Link>
             ))}
@@ -44,7 +47,7 @@ export default function AreasList() {
 
   // TODO breadcrumbs flicker when loading new area
   return (
-    <View className="p-4">
+    <View className="pt-4">
       <LinkCrumbs pathTokens={history} ancestors={ancestors} url={(id) => `/areas/${id}`}/>
       <InnerList
         content={(area?.children || ([] as Array<any>))
