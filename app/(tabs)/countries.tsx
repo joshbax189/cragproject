@@ -1,25 +1,23 @@
 import ParallaxScrollView from "@/components/ParallaxScrollView";
-import { AreaResource, Country } from '@/resources/AreaResource';
-import { useSuspense } from '@data-client/react';
 import { Link } from 'expo-router';
 import { Image, StyleSheet, Text, View } from 'react-native';
+import { useLazyLoadQuery } from 'react-relay';
+import { graphql } from 'relay-runtime';
+import { countriesQuery as CountriesQueryType } from "./__generated__/countriesQuery.graphql";
 
-type Area = Country;
-
-function InnerList({ content } : { content: Area[] }) {
-  return (<>
-            {content.map((country: Area) => (
-              <View key={country.uuid}>
-                <Link href={`/areas/${country.uuid}`}>{country.areaName}</Link>
-                <Text>{country.totalClimbs}</Text>
-              </View>
-            ))}
-          </>);
-}
+const CountriesQuery = graphql`
+query countriesQuery {
+ countries {
+    id
+    areaName
+    uuid
+    totalClimbs
+  }
+}`;
 
 // see also existing CountryList component, this seems to be an autocomplete
 export default function CountriesList() {
-  const { countries } = useSuspense(AreaResource.getCountries, {});
+  const { countries } = useLazyLoadQuery<CountriesQueryType>(CountriesQuery, {});
 
   return (
     <ParallaxScrollView
@@ -30,9 +28,13 @@ export default function CountriesList() {
           style={styles.reactLogo}
         />
       }>
-      <InnerList
-        content={(countries || [])
-      .filter((country: Area) => (country.totalClimbs || 0) > 0)}/>
+      {(countries || []).filter((country) => !!country && (country?.totalClimbs || 0) > 0)
+        .map((country) => (
+              <View key={country!.uuid}>
+                <Link href={`/areas/${country!.uuid}`}>{country!.areaName}</Link>
+                <Text>{country!.totalClimbs}</Text>
+              </View>
+            ))}
     </ParallaxScrollView>
   );
 }
