@@ -6,6 +6,7 @@ import { graphql } from 'relay-runtime';
 import { useLazyLoadQuery } from 'react-relay';
 import { IdCragQuery as IdCragQueryType } from './__generated__/IdCragQuery.graphql';
 import { LinkCrumbs } from '@/components/ui/BreadCrumbs';
+import { ListItem } from 'react-native-elements';
 
 const IdCragQuery = graphql`
 query IdCragQuery($uuid: ID!) {
@@ -41,24 +42,25 @@ export default function CragOverview() {
       <Text className="p-4">{area?.content?.description}</Text>
 
       <FlatList
-        className="bg-white divide-y divide-gray-100"
+        className="bg-white"
         data={area?.climbs?.filter(x => !!x)}
         renderItem={({item}) =>
-          <Link href={`/climbs/${item.uuid}`}>
-            <View key={item.uuid} className="flex flex-row justify-between py-2">
-              <View className="m-3">
-                <RouteGradeChip gradeStr={item.yds || undefined} safety={item.safety || undefined} size={RouteGradeChip.Size.md}/>
+          <ListItem key={item.uuid} bottomDivider>
+            <View className="m-2">
+              <RouteGradeChip gradeStr={item.yds || undefined} safety={item.safety || undefined} size={RouteGradeChip.Size.md}/>
+            </View>
+
+            <ListItem.Content>
+              <ListItem.Title>{item.name}</ListItem.Title>
+
+              <View className="flex flex-row content-baseline pt-2">
+                <LabelMap types={item.type} />
+                <Text className="mt-1 truncate text-xs/5 text-gray-500">1 pitch, 50m</Text>
               </View>
 
-              <View className="grow min-w-0">
-                <Text className="text-sm/6 font-semibold text-gray-900">{item.name}</Text>
-                <View className="flex flex-row content-baseline">
-                  <LabelMap types={item.type} />
-                  <Text className="mt-1 truncate text-xs/5 text-gray-500">1 pitch, 50m</Text>
-                </View>
-              </View>
-            </View>
-          </Link>}
+            </ListItem.Content>
+            <Link href={`/climbs/${item.uuid}`}><ListItem.Chevron/></Link>
+          </ListItem>}
       />
     </View>
   );
