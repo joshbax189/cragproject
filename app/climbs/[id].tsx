@@ -1,7 +1,8 @@
 import { LabelMap } from '@/components/TypeLabels';
 import RouteGradeChip from '@/components/ui/RouteGradeChip';
 import { useLocalSearchParams } from 'expo-router';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
+import { Text } from 'react-native-elements';
 import { useLazyLoadQuery } from 'react-relay';
 import { graphql } from 'relay-runtime';
 import { IdClimbQuery as IdClimbQueryType } from './__generated__/IdClimbQuery.graphql';
@@ -37,17 +38,22 @@ export default function ClimbOverview() {
 
   return (
     <View className="p-4">
-      <View>
-        <Text className='font-medium'>{climb?.name}</Text>
-        <Text>{climb?.content?.description || "No description"}</Text>
-      </View>
-      <View className="shrink-0">
+      <View className="flex flex-row justify-between items-center">
+        <Text h2 className="flex-1">{climb?.name}</Text>
         <RouteGradeChip gradeStr={gradeStr || ""} safety={climb?.safety} size={RouteGradeChip.Size.md}/>
       </View>
-      <View className="flex flex-row content-baseline">
+      <View className="flex flex-row content-baseline justify-between">
         { climb?.type ? <LabelMap types={climb?.type} /> : null }
-        <Text className="mt-1 truncate text-xs/5 text-gray-500">{(climb?.pitches || []).length} pitches, {climb?.length}</Text>
+        <Text>{(climb?.pitches || []).length} pitches, {climb?.length}</Text>
       </View>
+
+      <Text className="mt-4 mb-6">{climb?.content?.description || "No description"}</Text>
+
+      <Text h4>Location</Text>
+      <Text className="mb-6">{climb?.content?.location || "No location"}</Text>
+
+      <Text h4>Protection</Text>
+      <Text>{climb?.content?.protection || "No protection notes"}</Text>
     </View>
   );
 }
