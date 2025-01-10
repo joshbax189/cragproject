@@ -1,5 +1,5 @@
 import React from 'react'
-import { View, Text } from 'react-native';
+import { ScrollView, View, Text } from 'react-native';
 import { sanitizeName } from '../../js/utils'
 /* import { GlobeAltIcon } from '@heroicons/react/24/outline' */
 import { TypesenseAreaType } from '../../js/types'
@@ -106,7 +106,7 @@ export const TextOnlyCrumbs = ({ pathTokens, highlightIndices }: TextOnlyCrumbsP
 
 export const LinkCrumbs = ({ pathTokens, ancestors, url }: {pathTokens: string[], ancestors: string[], url: (id: string) => LinkProps["href"]}): JSX.Element => {
   return (
-    <View className='text-sm flex flex-row flex-wrap'>
+    <ScrollView horizontal={true} className="px-2">
       {pathTokens.map((path, index) => (
         <React.Fragment key={`${path}${index}`}>
           <Link href={url(ancestors[index])}>
@@ -114,7 +114,7 @@ export const LinkCrumbs = ({ pathTokens, ancestors, url }: {pathTokens: string[]
           </Link>
         </React.Fragment>
       ))}
-    </View>
+    </ScrollView>
   )
 }
 
@@ -125,7 +125,7 @@ interface ItemProps {
   length: number
 }
 const Item = ({ path, highlight, current, length }: ItemProps): JSX.Element => (
-  <Text className={'flex items-center ' + (highlight ? 'font-bold' : 'text-base-300')}>
+  <Text className="text-lg">
     {sanitizeName(path)}
-    {current < length - 1 ? <Text className='text-base-300 px-1'>{SEPARATOR}</Text> : null}
+    {current < length - 1 ? <Text className='px-1'>{SEPARATOR}</Text> : null}
   </Text>)
