@@ -1,27 +1,44 @@
-import { Image, StyleSheet, Platform } from 'react-native';
+import { Image, StyleSheet, Text, View } from 'react-native';
 
-import { HelloWave } from '@/components/HelloWave';
 import ParallaxScrollView from '@/components/ParallaxScrollView';
-import { ThemedText } from '@/components/ThemedText';
-import { ThemedView } from '@/components/ThemedView';
-import RouteCard from '@/components/ui/RouteCard';
-import { SafetyType } from '@/js/types';
+import Area from '@/model/Area';
+import { Q } from '@nozbe/watermelondb';
+import { useState } from 'react';
+import { Button, SearchBar } from 'react-native-elements';
 
 export default function HomeScreen() {
+  const [search, setSearch] = useState('');
+  const [results, setResults] = useState<Area[]>([{id: '1', areaName: 'foo', uuid: '123'} as any]);
+
+  function doSync() {
+    db.get('areas').query(
+      Q.where('area_name', Q.like(`%${Q.sanitizeLikeString(search)}%`))
+    ).fetch().then((ms) => {
+      console.log(ms);
+      setResults(ms as Area[]);
+    });
+  }
+
   return (
     <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <RouteCard routeName="foo" type={{ trad: true }} safety={SafetyType.PG13} yds="5.3" fa="Jim Jones" pathTokens={["foo", "bar", "baz"]}>
-      </RouteCard>
+       headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
+       headerImage={
+         <Image
+           source={require('@/assets/images/partial-react-logo.png')}
+           style={styles.reactLogo}
+         />
+       }>
+    <SearchBar platform='default' placeholder="Search for climbs..." onChangeText={(text) => setSearch(text)}
+               value={search} lightTheme={true} round={true} loadingProps={{}} showLoading={true}/>
+    {/* <RouteCard routeName="foo" type={{ trad: true }} safety={SafetyType.PG13} yds="5.3" fa="Jim Jones" pathTokens={["foo", "bar", "baz"]}>
+        </RouteCard> */}
+    <Button title="Sync" onPress={doSync}/>
+    <View>
+    { results.map((r) => <View key={r.id}><Text>{r.areaName}</Text></View>) }
+    </View>
     </ParallaxScrollView>
   );
-}
+    }
 
 const styles = StyleSheet.create({
   titleContainer: {
