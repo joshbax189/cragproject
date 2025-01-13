@@ -124,10 +124,10 @@
 export const sanitizeName = (s: string): string =>
   s.replace(/^(\(.{1,3}\) *)|((\d?[1-9]|[1-9]0)[:])|[a-zA-Z]{1,2}\./, "");
 
-// export const getSlug = (areaID: string, isLeaf: boolean, childAreasCount: number = -1): string => {
-//   const type = isLeaf || childAreasCount === 0 ? 'crag' : 'areas'
-//   return `/${type}/${areaID}`
-// }
+export const getSlug = (areaID: string, isLeaf: boolean, childAreasCount: number = -1): string => {
+  const type = isLeaf || childAreasCount === 0 ? 'crag' : 'areas'
+  return `/${type}/${areaID}`
+}
 
 // function debouncePromise (fn: Function, time: number): any {
 //   let timerId: ReturnType<typeof setTimeout>
