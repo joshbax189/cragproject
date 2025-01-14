@@ -17,6 +17,7 @@ import migrations from '@/model/migrations'
 import SQLiteAdapter from '@nozbe/watermelondb/adapters/sqlite'
 import LokiJSAdapter from '@nozbe/watermelondb/adapters/lokijs'
 import Area from '@/model/Area';
+import Bookmark from '@/model/Bookmark';
 
 // Prevent the splash screen from auto-hiding before asset loading is complete.
 SplashScreen.preventAutoHideAsync();
@@ -65,7 +66,7 @@ const adapter = new LokiJSAdapter({
 
 const database = new Database({
   adapter,
-  modelClasses: [ Area ]
+  modelClasses: [ Area, Bookmark ]
 });
 
 export const DBContext = createContext<Database>(database);
