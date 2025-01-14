@@ -7,25 +7,51 @@ import { useLazyLoadQuery } from 'react-relay';
 import { IdCragQuery as IdCragQueryType } from './__generated__/IdCragQuery.graphql';
 import { LinkCrumbs } from '@/components/ui/BreadCrumbs';
 import { ListItem } from 'react-native-elements';
+import { useContext, useEffect } from 'react';
+import { DBContext } from '../_layout';
+import { Q } from '@nozbe/watermelondb';
+import Area from '@/model/Area';
 
 const IdCragQuery = graphql`
-query IdCragQuery($uuid: ID!) {
-  area(uuid: $uuid) {
-    areaName
-    pathTokens
-    ancestors
-    totalClimbs
-    uuid
-    id
-    metadata { leaf areaId }
-    content { description }
-    climbs { name uuid type { aid alpine bouldering deepwatersolo ice mixed snow sport tr trad } yds safety}
-  }
-}`;
+  query IdCragQuery($uuid: ID!) {
+    area(uuid: $uuid) {
+      areaName
+      pathTokens
+      ancestors
+      totalClimbs
+      uuid
+      id
+      metadata { leaf areaId }
+      content { description }
+      climbs { name uuid type { aid alpine bouldering deepwatersolo ice mixed snow sport tr trad } yds safety}
+    }
+  }`;
 
 export default function CragOverview() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { area } = useLazyLoadQuery<IdCragQueryType>(IdCragQuery, { uuid: id });
+  const db = useContext(DBContext);
+  useEffect(() => {
+    // TODO is there a better way to do a create or update?
+    db.write(async () => {
+      const collection = db.get<Area>('areas');
+      const res = await collection.query(
+        Q.where('uuid', area!.uuid)
+      ).fetch();
+      if (res[0]) {
+        await res[0].update(x => {
+          x.areaName = area?.areaName;
+          x.uuid = area?.uuid;
+        });
+      } else {
+        await collection.create(x => {
+          x.areaName = area?.areaName;
+          x.uuid = area?.uuid;
+        });
+      }
+    });
+  }, [id]);
+
   let history: string[] = (area?.pathTokens || []).filter(x => !!x) as any;
   let ancestors: string[] = (area?.ancestors || []).filter(x => !!x) as any;
 
