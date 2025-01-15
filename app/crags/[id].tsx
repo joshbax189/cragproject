@@ -11,6 +11,7 @@ import { useContext, useEffect } from 'react';
 import { Q } from '@nozbe/watermelondb';
 import Area from '@/model/Area';
 import { useDatabase } from '@nozbe/watermelondb/react';
+import { Collapsible } from '@/components/Collapsible';
 
 const IdCragQuery = graphql`
   query IdCragQuery($uuid: ID!) {
@@ -65,7 +66,9 @@ export default function CragOverview() {
 
       <LinkCrumbs pathTokens={history} ancestors={ancestors} url={(id) => `/areas/${id}`}/>
 
-      <Text className="p-4">{area?.content?.description}</Text>
+      <Collapsible title="Description">
+        <Text>{area?.content?.description}</Text>
+      </Collapsible>
 
       <FlatList
         className="bg-white"
