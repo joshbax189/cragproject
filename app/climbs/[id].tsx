@@ -1,6 +1,6 @@
 import { LabelMap } from '@/components/TypeLabels';
 import RouteGradeChip from '@/components/ui/RouteGradeChip';
-import { useLocalSearchParams } from 'expo-router';
+import { Stack, useLocalSearchParams } from 'expo-router';
 import { View } from 'react-native';
 import { Text } from 'react-native-elements';
 import { useLazyLoadQuery } from 'react-relay';
@@ -38,11 +38,14 @@ export default function ClimbOverview() {
 
   return (
     <View className="p-4">
-      <View className="flex flex-row justify-between items-center">
-        <Text h2 className="flex-1">{climb?.name}</Text>
+      <Stack.Screen
+        options={{
+          title: climb?.name,
+        }}
+      />
+
+      <View className="flex flex-row content-baseline">
         <RouteGradeChip gradeStr={gradeStr || ""} safety={climb?.safety} size={RouteGradeChip.Size.md}/>
-      </View>
-      <View className="flex flex-row content-baseline justify-between">
         { climb?.type ? <LabelMap types={climb?.type} /> : null }
         <Text>{(climb?.pitches || []).length} pitches, {climb?.length}</Text>
       </View>
