@@ -2,10 +2,11 @@ import { LabelMap } from '@/components/TypeLabels';
 import RouteGradeChip from '@/components/ui/RouteGradeChip';
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { View } from 'react-native';
-import { Text } from 'react-native-elements';
+import { Card, Divider, Text } from 'react-native-elements';
 import { useLazyLoadQuery } from 'react-relay';
 import { graphql } from 'relay-runtime';
 import { IdClimbQuery as IdClimbQueryType } from './__generated__/IdClimbQuery.graphql';
+import { LinkCrumbs } from '@/components/ui/BreadCrumbs';
 
 const IdClimbQuery = graphql`
 query IdClimbQuery($uuid: ID) {
@@ -44,13 +45,36 @@ export default function ClimbOverview() {
         }}
       />
 
-      <View className="flex flex-row content-baseline">
+      <LinkCrumbs pathTokens={climb?.pathTokens || []} ancestors={climb?.ancestors || []} url={(id) => `/areas/${id}`}/>
+
+      <View className="flex flex-row my-1">
         <RouteGradeChip gradeStr={gradeStr || ""} safety={climb?.safety} size={RouteGradeChip.Size.md}/>
         { climb?.type ? <LabelMap types={climb?.type} /> : null }
-        <Text>{(climb?.pitches || []).length} pitches, {climb?.length}</Text>
       </View>
 
-      <Text className="mt-4 mb-6">{climb?.content?.description || "No description"}</Text>
+      <Text>{climb?.content?.description || "No description"}</Text>
+
+      <Card>
+        <Card.Title>Climb Info</Card.Title>
+        <Card.Divider/>
+        <View className="flex flex-row">
+          <Text className="flex-1 font-bold">First Ascent</Text>
+          <Text>{climb?.fa}</Text>
+        </View>
+        <View className="flex flex-row">
+          <Text className="flex-1 font-bold">Length</Text>
+          <Text>{climb?.length}</Text>
+        </View>
+        <View className="flex flex-row">
+          <Text className="flex-1 font-bold">Pitches</Text>
+          <Text>{(climb?.pitches || []).length}</Text>
+        </View>
+        <View className="flex flex-row">
+          <Text className="flex-1 font-bold">Bolts</Text>
+          <Text>{climb?.boltsCount}</Text>
+        </View>
+      </Card>
+
 
       <Text h4>Location</Text>
       <Text className="mb-6">{climb?.content?.location || "No location"}</Text>
