@@ -4,7 +4,7 @@ import RouteGradeChip from '@/components/ui/RouteGradeChip';
 import { Link, Stack, useLocalSearchParams } from 'expo-router';
 import { graphql } from 'relay-runtime';
 import { useLazyLoadQuery } from 'react-relay';
-import { IdCragQuery as IdCragQueryType } from './__generated__/IdCragQuery.graphql';
+import { IdCragQuery as IdCragQueryType } from '@/__generated__/IdCragQuery.graphql';
 import { LinkCrumbs } from '@/components/ui/BreadCrumbs';
 import { ListItem } from 'react-native-elements';
 import { useContext, useEffect } from 'react';

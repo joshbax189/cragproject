@@ -5,7 +5,7 @@ import { View } from 'react-native';
 import { Card, Divider, Text } from 'react-native-elements';
 import { useLazyLoadQuery } from 'react-relay';
 import { graphql } from 'relay-runtime';
-import { IdClimbQuery as IdClimbQueryType } from './__generated__/IdClimbQuery.graphql';
+import { IdClimbQuery as IdClimbQueryType } from '@/__generated__/IdClimbQuery.graphql';
 import { LinkCrumbs } from '@/components/ui/BreadCrumbs';
 
 const IdClimbQuery = graphql`

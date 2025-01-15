@@ -3,7 +3,7 @@ import { Link } from 'expo-router';
 import { Image, StyleSheet, Text, View } from 'react-native';
 import { useLazyLoadQuery } from 'react-relay';
 import { graphql } from 'relay-runtime';
-import { countriesQuery as CountriesQueryType } from "./__generated__/countriesQuery.graphql";
+import { countriesQuery as CountriesQueryType } from "@/__generated__/countriesQuery.graphql";
 
 const CountriesQuery = graphql`
 query countriesQuery {

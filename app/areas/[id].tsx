@@ -3,7 +3,7 @@ import { Link, Stack, useLocalSearchParams } from 'expo-router';
 import { FlatList, Text, View } from 'react-native';
 import { useLazyLoadQuery } from 'react-relay';
 import { graphql } from 'relay-runtime';
-import { IdAreaQuery as IdAreaQueryType } from './__generated__/IdAreaQuery.graphql';
+import { IdAreaQuery as IdAreaQueryType } from '@/__generated__/IdAreaQuery.graphql';
 import { ListItem, Chip } from 'react-native-elements';
 import { updateOrCreate } from '../_layout';
 import Bookmark from '@/model/Bookmark';

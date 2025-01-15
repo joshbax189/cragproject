@@ -21,6 +21,7 @@
     "src": "./",
     "language": "typescript",
     "schema": "./data/schema.graphql",
+    "artifactDirectory": "./__generated__",
     "excludes": [
       "**/node_modules/**",
       "**/__mocks__/**",
