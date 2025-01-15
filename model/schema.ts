@@ -1,7 +1,7 @@
 import { appSchema, tableSchema } from "@nozbe/watermelondb";
 
 export default appSchema({
-  version: 2,
+  version: 3,
   tables: [
     tableSchema({
       name: "areas",
@@ -15,6 +15,8 @@ export default appSchema({
       columns: [
         { name: "area_name", type: "string" },
         { name: "uuid", type: "string" },
+        { name: "is_leaf", type: "boolean" },
+        { name: "path_tokens", type: "string" },
       ],
     }),
   ],

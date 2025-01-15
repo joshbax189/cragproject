@@ -77,13 +77,18 @@ export default function HomeScreen() {
             <ListItem key={item.uuid} bottomDivider>
               <ListItem.Content>
                 <ListItem.Title>{item.areaName}</ListItem.Title>
+                <ListItem.Subtitle>{
+                  item.pathTokens.length >= 3 ?
+                    `${item.pathTokens[0]} > ${item.pathTokens[item.pathTokens.length - 2]}` :
+                    `${item.pathTokens[0] || 'unknown'}`
+                }</ListItem.Subtitle>
                </ListItem.Content>
               <Chip
                 onPress={() => doRemove(item.id)}
                 type="outline"
                 icon={{ name: 'trash', type: 'font-awesome', size: 20 }}
               />
-              <Link href={`/areas/${item.uuid}`}><ListItem.Chevron/></Link>
+              <Link href={item.isLeaf ? `/crags/${item.uuid}` : `/areas/${item.uuid}`}><ListItem.Chevron/></Link>
             </ListItem>} />
       </View>
     </ParallaxScrollView>

@@ -5,7 +5,6 @@ import { useLazyLoadQuery } from 'react-relay';
 import { graphql } from 'relay-runtime';
 import { IdAreaQuery as IdAreaQueryType } from './__generated__/IdAreaQuery.graphql';
 import { ListItem, Chip } from 'react-native-elements';
-import { useContext } from 'react';
 import { updateOrCreate } from '../_layout';
 import Bookmark from '@/model/Bookmark';
 import { useDatabase } from '@nozbe/watermelondb/react';
@@ -36,10 +35,12 @@ export default function AreasList() {
     .filter((country) => (country?.totalClimbs || 0) > 0);
 
   let db = useDatabase();
-  function onBookmark(uuid: string, name: string) {
+  function onBookmark(uuid: string, name: string, isLeaf: boolean, pathTokens: string[]) {
     updateOrCreate<Bookmark>(db, 'bookmarks', 'uuid', uuid, (x) => {
       x.areaName = name;
       x.uuid = uuid;
+      x.isLeaf = isLeaf;
+      x.pathTokens = pathTokens;
     });
   }
 
@@ -65,7 +66,7 @@ export default function AreasList() {
               <ListItem.Title>{item.areaName}</ListItem.Title>
               <ListItem.Subtitle>{item.metadata.leaf ? 'Crag' : 'Area'}</ListItem.Subtitle>
             </ListItem.Content>
-            <Chip title="Bookmark" onPress={() => onBookmark(item.uuid, item.areaName)}/>
+            <Chip title="Bookmark" onPress={() => onBookmark(item.uuid, item.areaName, item.metadata.leaf, item.pathTokens)}/>
             <Chip title="Save"/>
             <Link href={item.metadata.leaf ? `/crags/${item.uuid}` : `/areas/${item.uuid}`}><ListItem.Chevron/></Link>
           </ListItem>}>
