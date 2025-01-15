@@ -4,24 +4,11 @@ import { FlatList, Text, View } from 'react-native';
 import { useLazyLoadQuery } from 'react-relay';
 import { graphql } from 'relay-runtime';
 import { IdAreaQuery as IdAreaQueryType } from './__generated__/IdAreaQuery.graphql';
-import { ListItem } from 'react-native-elements';
-
-// TODO fix type here
-function InnerList({ content } : { content: Array<any> }) {
-  return (<FlatList
-            className="bg-white divide-y-4 divide-red-100"
-            data={content}
-            renderItem={({item}) =>
-              <ListItem key={item.uuid} bottomDivider>
-                <Text className="bg-emerald-300 rounded-full h-10 w-10 text-center p-2 m-1">{item.totalClimbs}</Text>
-                <ListItem.Content>
-                  <ListItem.Title>{item.areaName}</ListItem.Title>
-                  <ListItem.Subtitle>{item.metadata.leaf ? 'Crag' : 'Area'}</ListItem.Subtitle>
-                </ListItem.Content>
-                <Link href={item.metadata.leaf ? `/crags/${item.uuid}` : `/areas/${item.uuid}`}><ListItem.Chevron/></Link>
-              </ListItem>}>
-          </FlatList>);
-}
+import { ListItem, Chip } from 'react-native-elements';
+import { useContext } from 'react';
+import { updateOrCreate } from '../_layout';
+import Bookmark from '@/model/Bookmark';
+import { useDatabase } from '@nozbe/watermelondb/react';
 
 const IdAreaQuery = graphql`
 query IdAreaQuery($uuid: ID!) {
@@ -45,6 +32,16 @@ export default function AreasList() {
   const { area } = useLazyLoadQuery<IdAreaQueryType>(IdAreaQuery, { uuid: id });
   let history: string[] = (area?.pathTokens || []).filter(x => !!x) as any;
   let ancestors: string[] = (area?.ancestors || []).filter(x => !!x) as any;
+  let content = (area?.children || ([] as Array<any>))
+    .filter((country) => (country?.totalClimbs || 0) > 0);
+
+  let db = useDatabase();
+  function onBookmark(uuid: string, name: string) {
+    updateOrCreate<Bookmark>(db, 'bookmarks', 'uuid', uuid, (x) => {
+      x.areaName = name;
+      x.uuid = uuid;
+    });
+  }
 
   // TODO breadcrumbs flicker when loading new area
   // TODO also see a flash of /areas/[id] when loading too
@@ -55,10 +52,24 @@ export default function AreasList() {
           title: history[history.length - 1] || id,
         }}
       />
+
       <LinkCrumbs pathTokens={history} ancestors={ancestors} url={(id) => `/areas/${id}`}/>
-      <InnerList
-        content={(area?.children || ([] as Array<any>))
-          .filter((country) => (country?.totalClimbs || 0) > 0)}/>
+
+      <FlatList
+        className="bg-white divide-y-4 divide-red-100"
+        data={content}
+        renderItem={({item}) =>
+          <ListItem key={item.uuid} bottomDivider>
+            <Text className="bg-emerald-300 rounded-full h-10 w-10 text-center p-2 m-1">{item.totalClimbs}</Text>
+            <ListItem.Content>
+              <ListItem.Title>{item.areaName}</ListItem.Title>
+              <ListItem.Subtitle>{item.metadata.leaf ? 'Crag' : 'Area'}</ListItem.Subtitle>
+            </ListItem.Content>
+            <Chip title="Bookmark" onPress={() => onBookmark(item.uuid, item.areaName)}/>
+            <Chip title="Save"/>
+            <Link href={item.metadata.leaf ? `/crags/${item.uuid}` : `/areas/${item.uuid}`}><ListItem.Chevron/></Link>
+          </ListItem>}>
+      </FlatList>
     </View>
   );
 }
