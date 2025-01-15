@@ -8,9 +8,9 @@ import { IdCragQuery as IdCragQueryType } from './__generated__/IdCragQuery.grap
 import { LinkCrumbs } from '@/components/ui/BreadCrumbs';
 import { ListItem } from 'react-native-elements';
 import { useContext, useEffect } from 'react';
-import { DBContext } from '../_layout';
 import { Q } from '@nozbe/watermelondb';
 import Area from '@/model/Area';
+import { useDatabase } from '@nozbe/watermelondb/react';
 
 const IdCragQuery = graphql`
   query IdCragQuery($uuid: ID!) {
@@ -30,7 +30,7 @@ const IdCragQuery = graphql`
 export default function CragOverview() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { area } = useLazyLoadQuery<IdCragQueryType>(IdCragQuery, { uuid: id });
-  const db = useContext(DBContext);
+  const db = useDatabase();
   useEffect(() => {
     // TODO is there a better way to do a create or update?
     db.write(async () => {

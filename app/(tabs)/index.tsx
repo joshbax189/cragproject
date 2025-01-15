@@ -5,12 +5,12 @@ import Area from '@/model/Area';
 import { Q } from '@nozbe/watermelondb';
 import { useContext, useState } from 'react';
 import { Button, SearchBar } from 'react-native-elements';
-import { DBContext } from '../_layout';
+import { useDatabase } from '@nozbe/watermelondb/react';
 
 export default function HomeScreen() {
   const [search, setSearch] = useState('');
   const [results, setResults] = useState<Area[]>([{id: '1', areaName: 'foo', uuid: '123'} as any]);
-  const db = useContext(DBContext);
+  const db = useDatabase()
 
   function doSync() {
     db.get('areas').query(

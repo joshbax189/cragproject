@@ -11,11 +11,13 @@ import "../styles/global.css";
 import { useColorScheme } from '@/hooks/useColorScheme';
 import RelayEnvironment from '@/relay/RelayEnvironment';
 
-import { Database } from '@nozbe/watermelondb'
+import { ColumnName, Database, Model, TableName } from '@nozbe/watermelondb'
+import { DatabaseProvider } from '@nozbe/watermelondb/react';
 import schema from '@/model/schema'
 import migrations from '@/model/migrations'
 import SQLiteAdapter from '@nozbe/watermelondb/adapters/sqlite'
 import LokiJSAdapter from '@nozbe/watermelondb/adapters/lokijs'
+import { Q } from '@nozbe/watermelondb';
 import Area from '@/model/Area';
 import Bookmark from '@/model/Bookmark';
 
@@ -69,7 +71,19 @@ const database = new Database({
   modelClasses: [ Area, Bookmark ]
 });
 
-export const DBContext = createContext<Database>(database);
+export function updateOrCreate<T extends Model> (db: Database, table: TableName<T>, column: ColumnName, value: Q.Value, builder: (_:T) => void) {
+  return db.write(async () => {
+    const collection = db.get<T>(table);
+    const res = await collection.query(
+      Q.where(column, value)
+    ).fetch();
+    if (res[0]) {
+      await res[0].update(builder);
+    } else {
+      await collection.create(builder);
+    }
+  });
+}
 
 export default function RootLayout() {
   const colorScheme = useColorScheme();
@@ -89,7 +103,7 @@ export default function RootLayout() {
 
   return (
     <RelayEnvironment>
-      <DBContext.Provider value={database}>
+      <DatabaseProvider database={database}>
         <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
           <Stack>
             <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
@@ -97,7 +111,7 @@ export default function RootLayout() {
           </Stack>
           <StatusBar style="auto" />
         </ThemeProvider>
-      </DBContext.Provider>
+      </DatabaseProvider>
     </RelayEnvironment>
   );
 }
