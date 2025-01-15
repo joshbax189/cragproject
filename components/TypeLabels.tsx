@@ -2,29 +2,31 @@ import { ClimbDiscipline, ClimbDisciplineRecord } from '@/js/types'
 import React from 'react'
 import { Text, View } from 'react-native'
 
-const Chip = (props: any) => (
-  <Text {...props} className='p-1 mx-1'>
-    {props.children}
-  </Text>
-)
 const _IconMap = {
-  sport: <Chip style={{ backgroundColor: '#c5dedd' }}>Sport</Chip>,
-  trad: <Chip style={{ backgroundColor: '#ff9b85' }}>Trad</Chip>,
-  tr: <Chip style={{ backgroundColor: '#fff1e6' }}>TR</Chip>,
-  bouldering: <Chip style={{ backgroundColor: '#ffee93' }}>Boulder</Chip>,
-  aid: <Chip style={{ backgroundColor: '#fde2e4' }}>Aid</Chip>
+  sport: { color: '#c5dedd', text: "Sport" },
+  trad: { color: '#ff9b85', text: "Trad" },
+  tr: { color: '#fff1e6', text: "TR" },
+  bouldering: { color: '#ffee93', text: "Boulder" },
+  aid: { color: '#fde2e4', text: "Aid" }
+}
+
+function Icon({ type, ...props }: { type: ClimbDiscipline }) {
+  let style = (type in _IconMap) ? { backgroundColor: (_IconMap as any)[type].color } : {};
+  if ((props as any).style) {
+    style = { ...style, ...(props as any).style };
+  }
+  return (
+    <Text {...props} style={style}>
+      {(_IconMap as any)[type].text || type}
+    </Text>
+  );
 }
 
 export const LabelMap = ({ types }: { types: Record<ClimbDiscipline, boolean | null | undefined> }) => {
+  const cleanTypes: ClimbDiscipline[] = (Object.keys(types) as ClimbDiscipline[]).filter((key) => key in _IconMap && types[key]);
   return (
     <View className="flex flex-row">
-      {(Object.keys(types) as Array<ClimbDiscipline>).reduce((accumulator, key, idx) => {
-        if (key in _IconMap && types[key]) {
-          const icon = (_IconMap as any)[key] as React.JSX.Element;
-          accumulator.push(<Text key={idx}>{icon}</Text>)
-        }
-        return accumulator
-      }, [])}
+      {cleanTypes.map((key, idx) => <Icon key={idx} type={key} className="p-1 mx-1"/>)}
     </View>
   )
 }
